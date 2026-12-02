@@ -115,6 +115,7 @@ public class TorchService extends Service {
             isFlashOn = true;
             if(isOpen){
                 Intent intent = new Intent("UPDATE_IMAGE_BUTTON_ON");
+                intent.setPackage(getPackageName()); // only deliver inside this app
                 sendBroadcast(intent);
             }
             sharedPreferences.edit()
@@ -131,6 +132,7 @@ public class TorchService extends Service {
             isFlashOn = false;
             if(isOpen){
                 Intent intent = new Intent("UPDATE_IMAGE_BUTTON_OFF");
+                intent.setPackage(getPackageName()); // only deliver inside this app
                 sendBroadcast(intent);
             }
             sharedPreferences.edit()
